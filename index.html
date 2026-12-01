@@ -1099,7 +1099,7 @@
         price: '$21.000',
         priceNum: 21000,
         sold: false,
-        img: 'Meru1.JPG',
+        img: 'Meru1.png',
         specs: 'Sincrónica 4x4 • Motor 2.7L 4Cil • 220.000 Km',
         waText: 'Hola Raptors, me interesa la Toyota Meru 2009 ($21.000)',
         techDetails: [
@@ -1113,7 +1113,7 @@
           { label: 'Extra', value: 'Snorkel instalado' }
         ],
         gallery: [
-          { src: 'Meru1.JPG', label: 'Portada (Frente)', cat: 'Frente' },
+          { src: 'Meru1.png', label: 'Portada (Frente)', cat: 'Frente' },
           { src: 'Meru2.JPG', label: 'Lateral derecho', cat: 'Laterales' },
           { src: 'Meru3.JPG', label: 'Lateral izquierdo', cat: 'Laterales' },
           { src: 'Meru4.JPG', label: 'Interior delantero 1', cat: 'Interior' },
@@ -1163,9 +1163,13 @@
     let currentPhotoIdx = 0;
 
     function fallbackExtension(imgEl) {
-      if (!imgEl.dataset.triedLower && imgEl.src.endsWith('.JPG')) {
-        imgEl.dataset.triedLower = '1';
-        imgEl.src = imgEl.src.replace(/\.JPG$/, '.jpg');
+      if (!imgEl.dataset.triedAlt) {
+        imgEl.dataset.triedAlt = '1';
+        if (imgEl.src.endsWith('.JPG')) {
+          imgEl.src = imgEl.src.replace(/\.JPG$/, '.jpg');
+        } else if (imgEl.src.endsWith('.png')) {
+          imgEl.src = imgEl.src.replace(/\.png$/, '.JPG');
+        }
       }
     }
 
@@ -1281,7 +1285,6 @@
       document.getElementById('modal-specs').textContent = v.specs;
       document.getElementById('modal-wa').href = waUrl;
 
-      // Ficha técnica detallada si el vehículo la tiene
       const techGridEl = document.getElementById('modal-tech-grid');
       const modalNoteEl = document.getElementById('modal-note');
       if (Array.isArray(v.techDetails) && v.techDetails.length > 0) {
@@ -1299,7 +1302,6 @@
         modalNoteEl.style.display = 'block';
       }
 
-      // Configurar galería de 1 o múltiples fotos
       currentGallery = (Array.isArray(v.gallery) && v.gallery.length > 0)
         ? v.gallery
         : [{ src: v.img, label: 'Vista principal', cat: 'Frente' }];
@@ -1324,7 +1326,6 @@
 
       if (currentGallery.length <= 1) return;
 
-      // Categorías únicas manteniendo orden de aparición
       const categoriasUnicas = [...new Set(currentGallery.map((item) => item.cat))];
       categoriasUnicas.forEach((catName) => {
         const firstIdx = currentGallery.findIndex((item) => item.cat === catName);
@@ -1337,7 +1338,6 @@
         catContainer.appendChild(btn);
       });
 
-      // Miniaturas
       currentGallery.forEach((photo, idx) => {
         const thumb = document.createElement('div');
         thumb.className = 'thumb-item';
@@ -1351,7 +1351,7 @@
     function mostrarFotoActual() {
       const item = currentGallery[currentPhotoIdx];
       const mainImg = document.getElementById('modal-img');
-      delete mainImg.dataset.triedLower;
+      delete mainImg.dataset.triedAlt;
       mainImg.onerror = function () { fallbackExtension(this); };
       mainImg.src = item.src;
       mainImg.alt = item.label;
@@ -1359,13 +1359,11 @@
       document.getElementById('modal-photo-label').textContent = item.label;
       document.getElementById('modal-photo-counter').textContent = `${currentPhotoIdx + 1} / ${currentGallery.length}`;
 
-      // Actualizar píldora de categoría activa
       const pills = document.querySelectorAll('#category-pills .cat-pill');
       pills.forEach((pill) => {
         pill.classList.toggle('active', pill.dataset.cat === item.cat);
       });
 
-      // Actualizar miniatura activa y desplazarla a la vista
       const thumbs = document.querySelectorAll('#thumb-strip .thumb-item');
       thumbs.forEach((th, idx) => {
         const isActive = idx === currentPhotoIdx;
@@ -1398,7 +1396,6 @@
       }
     }
 
-    // Soporte táctil (deslizar con el dedo en móviles)
     let touchStartX = 0;
     const modalStage = document.getElementById('modal-stage');
     modalStage.addEventListener('touchstart', (e) => {
@@ -1413,7 +1410,6 @@
       }
     }, { passive: true });
 
-    // Soporte con teclas de flecha y Escape
     document.addEventListener('keydown', (e) => {
       const modalOpen = document.getElementById('ficha-modal').classList.contains('open');
       if (!modalOpen) return;
