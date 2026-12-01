@@ -18,7 +18,7 @@
       color: #ffffff;
       font-family: 'Montserrat', sans-serif;
       min-height: 100vh;
-      padding-bottom: 90px;
+      padding-bottom: 95px;
     }
 
     header {
@@ -241,7 +241,7 @@
 
     .card.selected-compare {
       border-color: #00d2ff;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 210, 255, 0.4);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 210, 255, 0.45);
     }
 
     .card:hover {
@@ -392,20 +392,20 @@
 
     .btn-row-secondary {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
     .btn-detail {
-      background: rgba(0, 168, 255, 0.12);
-      border: 1px solid rgba(0, 210, 255, 0.6);
+      background: rgba(0, 168, 255, 0.14);
+      border: 1px solid rgba(0, 210, 255, 0.65);
       color: #7dd3fc;
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
       font-size: 12px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 11px 12px;
+      letter-spacing: 0.4px;
+      padding: 11px 10px;
       border-radius: 10px;
       cursor: pointer;
       transition: background 0.2s ease, color 0.2s ease;
@@ -424,30 +424,29 @@
     }
 
     .btn-compare-toggle {
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(125, 211, 252, 0.45);
-      color: #e2e8f0;
+      background: rgba(0, 210, 255, 0.1);
+      border: 1px solid #00d2ff;
+      color: #ffffff;
       font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 12px;
-      padding: 11px 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 11px 10px;
       border-radius: 10px;
       cursor: pointer;
-      white-space: nowrap;
       transition: all 0.2s ease;
     }
 
     .btn-compare-toggle:hover {
-      border-color: #00d2ff;
-      color: #00d2ff;
+      background: rgba(0, 210, 255, 0.24);
     }
 
     .btn-compare-toggle.active {
       background: #00d2ff;
       border-color: #00d2ff;
       color: #03101c;
-      font-weight: 800;
-      box-shadow: 0 0 12px rgba(0, 210, 255, 0.55);
+      box-shadow: 0 0 14px rgba(0, 210, 255, 0.65);
     }
 
     @keyframes pulsoVibracion {
@@ -634,13 +633,13 @@
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 32px);
-      max-width: 860px;
+      max-width: 880px;
       background: rgba(8, 13, 24, 0.96);
       backdrop-filter: blur(10px);
       border: 1.5px solid #00d2ff;
       border-radius: 16px;
       padding: 12px 16px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 210, 255, 0.45);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 210, 255, 0.5);
       z-index: 150;
       align-items: center;
       justify-content: space-between;
@@ -750,7 +749,7 @@
     }
 
     .modal-box.compare-modal-box {
-      max-width: 1040px;
+      max-width: 1020px;
       padding: 24px;
     }
 
@@ -771,14 +770,14 @@
 
     .compare-table-wrap {
       overflow-x: auto;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     .compare-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 580px;
-      font-size: 13px;
+      min-width: 540px;
+      font-size: 14px;
     }
 
     .compare-table th,
@@ -794,9 +793,9 @@
       background: rgba(0, 168, 255, 0.08);
       color: #7dd3fc;
       font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
+      font-size: 12px;
       letter-spacing: 0.8px;
-      width: 155px;
+      width: 135px;
     }
 
     .compare-table thead th {
@@ -819,15 +818,9 @@
 
     .compare-price-highlight {
       font-family: 'Orbitron', sans-serif;
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 900;
       color: #00d2ff;
-    }
-
-    .compare-footnote {
-      font-size: 12px;
-      color: #94a3b8;
-      margin-bottom: 16px;
     }
 
     .modal-stage {
@@ -1245,17 +1238,16 @@
     </div>
   </div>
 
-  <!-- MODAL DE COMPARACIÓN LADO A LADO -->
+  <!-- MODAL DE COMPARACIÓN LADO A LADO (PRECIO, AÑO Y KM) -->
   <div class="modal-backdrop" id="compare-modal" onclick="cerrarComparadorAlFondo(event)">
     <div class="modal-box compare-modal-box">
       <div class="compare-header">
-        <h2>Comparativa de Vehículos</h2>
+        <h2>Comparativa: Precio, Año y Km</h2>
         <button type="button" class="btn-back" onclick="cerrarComparador()">✕ Cerrar</button>
       </div>
       <div class="compare-table-wrap">
         <table class="compare-table" id="compare-table"></table>
       </div>
-      <p class="compare-footnote">Los campos marcados como "Por confirmar" se completarán a medida que se carguen más fichas técnicas detalladas de cada unidad.</p>
       <div class="modal-buttons">
         <button type="button" class="btn-back" onclick="cerrarComparador()">← Volver al catálogo</button>
         <button type="button" class="btn-reset" onclick="limpiarComparacion(); cerrarComparador();">Limpiar selección</button>
@@ -1340,11 +1332,6 @@
         model: 'Meru 2009',
         year: '2009',
         km: '220.000 Km',
-        transmission: 'Sincrónica 4x4',
-        engine: '2.7L 4 Cilindros',
-        ratio: '4-1',
-        upholstery: 'Cuero',
-        extras: 'Vidrios eléctricos • Snorkel',
         price: '$21.000',
         priceNum: 21000,
         sold: false,
@@ -1379,28 +1366,28 @@
           { src: 'Meru15.JPG', label: 'Accesorio (Snorkel)', cat: 'Snorkel' }
         ]
       },
-      { id: 'carro-1', brand: 'Mitsubishi', model: 'Montero 2015', year: '2015', km: '86.000 Km', transmission: 'Automático 4x4', price: '$20.000', priceNum: 20000, sold: false, img: 'Carro1.png', specs: 'Automático 4x4 • 86.000 Km', waText: 'Hola Raptors, me interesa el carro Mitsubishi Montero 2015' },
-      { id: 'carro-2', brand: 'Toyota', model: '4Runner 2023', year: '2023', km: '27.000 Km', transmission: 'Automático 4x4', price: '$86.500', priceNum: 86500, sold: false, img: 'Carro2.png', specs: 'Automático 4x4 • 27.000 Km', waText: 'Hola Raptors, me interesa el carro Toyota 4Runner 2023' },
-      { id: 'carro-3', brand: 'Jeep', model: 'Rubicon 2025', year: '2025', km: '15.000 Km', transmission: 'Automático 4x4', price: '$105.000', priceNum: 105000, sold: false, img: 'Carro3.png', specs: 'Automático 4x4 • 15.000 Km', waText: 'Hola Raptors, me interesa el carro Jeep Rubicon 2025' },
-      { id: 'carro-4', brand: 'Chevrolet', model: 'Luv D-Max 2012', year: '2012', km: '212.000 Km', transmission: 'Sincrónica 4x4', price: '$20.000', priceNum: 20000, sold: false, img: 'Carro4.png', specs: 'Sincrónica 4x4 • 212.000 Km', waText: 'Hola Raptors, me interesa la Chevrolet Luv D-Max 2012' },
-      { id: 'carro-5', brand: 'Dodge', model: 'Ram 2026', year: '2026', km: '3.500 Km', transmission: 'Sincrónico', price: '$22.000', priceNum: 22000, sold: false, img: 'Carro5.png', specs: 'Sincrónico • 3.500 Km', waText: 'Hola Raptors, me interesa el Dodge Ram 2026' },
-      { id: 'carro-6', brand: 'Chevrolet', model: 'Aveo LT 2013', year: '2013', km: '150.000 Km', transmission: 'Automático', price: '$13.500', priceNum: 13500, sold: false, img: 'Carro6.png', specs: 'Automático • 150.000 Km', waText: 'Hola Raptors, me interesa el Chevrolet Aveo LT 2013' },
-      { id: 'carro-7', brand: 'Toyota', model: 'Camry 2007', year: '2007', km: '198.000 Km', transmission: 'Automático', price: '$12.500', priceNum: 12500, sold: false, img: 'Carro7.png', specs: 'Automático • 198.000 Km', waText: 'Hola Raptors, me interesa el Toyota Camry 2007' },
-      { id: 'carro-8', brand: 'Fiat', model: 'Siena 2012', year: '2012', km: '150.000 Km', transmission: 'Sincrónico', price: '$11.800', priceNum: 11800, sold: false, img: 'Carro8.png', specs: 'Sincrónico • 150.000 Km', waText: 'Hola Raptors, me interesa el Fiat Siena 2012' },
-      { id: 'carro-9', brand: 'ZX Autos', model: 'Terralord 2025', year: '2025', km: '47.000 Km', transmission: 'Sincrónico 4x4', price: '$30.500', priceNum: 30500, sold: false, img: 'Carro9.png', specs: 'Sincrónico 4x4 • 47.000 Km', waText: 'Hola Raptors, me interesa el ZX Autos Terralord 2025' },
-      { id: 'carro-10', brand: 'Jeep', model: 'Grand Cherokee 2007', year: '2007', km: '190.000 Km', transmission: 'Automática 4x4', price: '$12.500', priceNum: 12500, sold: false, img: 'Carro10.png', specs: 'Automática 4x4 • 190.000 Km', waText: 'Hola Raptors, me interesa el Jeep Grand Cherokee 2007' },
-      { id: 'carro-11', brand: 'Hyundai', model: 'Azera 2007', year: '2007', km: '214.000 Km', transmission: 'Automático', price: '$10.800', priceNum: 10800, sold: false, img: 'Carro11.png', specs: 'Automático • 214.000 Km', waText: 'Hola Raptors, me interesa el Hyundai Azera 2007' },
-      { id: 'carro-12', brand: 'Chevrolet', model: 'Silverado 2002', year: '2002', km: '245.000 Km', transmission: 'Automática', price: '$8.500', priceNum: 8500, sold: false, img: 'Carro12.png', specs: 'Automática • 245.000 Km', waText: 'Hola Raptors, me interesa el Chevrolet Silverado 2002' },
-      { id: 'carro-13', brand: 'Toyota', model: 'Yaris Cross 2024', year: '2024', km: '9.200 Km', transmission: 'Automático 4x2', price: '$35.500', priceNum: 35500, sold: false, img: 'Carro13.png', specs: 'Automático 4x2 • 9.200 Km', waText: 'Hola Raptors, me interesa el Toyota Yaris Cross 2024' },
-      { id: 'carro-14', brand: 'Suzuki', model: 'Baleno 2026', year: '2026', km: '9.000 Km', transmission: 'Automático', price: '$30.000', priceNum: 30000, sold: false, img: 'Carro14.png', specs: 'Automático • 9.000 Km', waText: 'Hola Raptors, me interesa el Suzuki Baleno 2026' },
-      { id: 'carro-15', brand: 'Chery', model: 'Tiggo 2014', year: '2014', km: '150.000 Km', transmission: 'Sincrónico', price: '$11.500', priceNum: 11500, sold: false, img: 'Carro15.png', specs: 'Sincrónico • 150.000 Km', waText: 'Hola Raptors, me interesa el Chery Tiggo 2014' },
-      { id: 'carro-16', brand: 'Dongfeng', model: 'AX-7 2021', year: '2021', km: '50.000 Km', transmission: 'Automática', price: '$21.000', priceNum: 21000, sold: false, img: 'Carro16.png', specs: 'Automática • 50.000 Km', waText: 'Hola Raptors, me interesa el Dongfeng AX-7 2021' },
-      { id: 'carro-17', brand: 'Dodge', model: 'Grand Caravan 2003', year: '2003', km: '200.000 Km', transmission: 'Automática', price: '$8.500', priceNum: 8500, sold: false, img: 'Carro17.png', specs: 'Automática • 200.000 Km', waText: 'Hola Raptors, me interesa el Dodge Grand Caravan 2003' },
-      { id: 'carro-18', brand: 'Kaiyi', model: 'X3 2025', year: '2025', km: '17.600 Km', transmission: 'Automática', price: '$28.000', priceNum: 28000, sold: false, img: 'Carro18.png', specs: 'Automática • 17.600 Km', waText: 'Hola Raptors, me interesa el Kaiyi X3 2025' },
-      { id: 'carro-19', brand: 'Venucia', model: 'V-Online 2025', year: '2025', km: '23.000 Km', transmission: 'Automático 4x2', price: '$34.500', priceNum: 34500, sold: false, img: 'Carro19.png', specs: 'Automático 4x2 • 23.000 Km', waText: 'Hola Raptors, me interesa el Venucia V-Online 2025' },
-      { id: 'carro-20', brand: 'Chevrolet', model: 'Optra 2010', year: '2010', km: '163.000 Km', transmission: 'Automático', price: 'VENDIDO', priceNum: null, sold: true, img: 'Carro20.png', specs: 'Automático • 163.000 Km', waText: 'Hola Raptors, vi el Chevrolet Optra 2010 y quiero consultar por opciones similares' },
-      { id: 'carro-21', brand: 'Dongfeng', model: 'AX-7 2020', year: '2020', km: '150.000 Km', transmission: 'Automática', price: 'VENDIDO', priceNum: null, sold: true, img: 'Carro21.png', specs: 'Automática • 150.000 Km', waText: 'Hola Raptors, vi el Dongfeng AX-7 2020 y quiero consultar por opciones similares' },
-      { id: 'carro-22', brand: 'Nissan', model: 'Sylphy 2025', year: '2025', km: '14.000 Km', transmission: 'Automático', price: 'VENDIDO', priceNum: null, sold: true, img: 'Carro22.png', specs: 'Automático • 14.000 Km', waText: 'Hola Raptors, vi el Nissan Sylphy 2025 y quiero consultar por opciones similares' }
+      { id: 'carro-1', brand: 'Mitsubishi', model: 'Montero 2015', year: '2015', km: '86.000 Km', price: '$20.000', priceNum: 20000, sold: false, img: 'Carro1.png', specs: 'Automático 4x4 • 86.000 Km', waText: 'Hola Raptors, me interesa el carro Mitsubishi Montero 2015' },
+      { id: 'carro-2', brand: 'Toyota', model: '4Runner 2023', year: '2023', km: '27.000 Km', price: '$86.500', priceNum: 86500, sold: false, img: 'Carro2.png', specs: 'Automático 4x4 • 27.000 Km', waText: 'Hola Raptors, me interesa el carro Toyota 4Runner 2023' },
+      { id: 'carro-3', brand: 'Jeep', model: 'Rubicon 2025', year: '2025', km: '15.000 Km', price: '$105.000', priceNum: 105000, sold: false, img: 'Carro3.png', specs: 'Automático 4x4 • 15.000 Km', waText: 'Hola Raptors, me interesa el carro Jeep Rubicon 2025' },
+      { id: 'carro-4', brand: 'Chevrolet', model: 'Luv D-Max 2012', year: '2012', km: '212.000 Km', price: '$20.000', priceNum: 20000, sold: false, img: 'Carro4.png', specs: 'Sincrónica 4x4 • 212.000 Km', waText: 'Hola Raptors, me interesa la Chevrolet Luv D-Max 2012' },
+      { id: 'carro-5', brand: 'Dodge', model: 'Ram 2026', year: '2026', km: '3.500 Km', price: '$22.000', priceNum: 22000, sold: false, img: 'Carro5.png', specs: 'Sincrónico • 3.500 Km', waText: 'Hola Raptors, me interesa el Dodge Ram 2026' },
+      { id: 'carro-6', brand: 'Chevrolet', model: 'Aveo LT 2013', year: '2013', km: '150.000 Km', price: '$13.500', priceNum: 13500, sold: false, img: 'Carro6.png', specs: 'Automático • 150.000 Km', waText: 'Hola Raptors, me interesa el Chevrolet Aveo LT 2013' },
+      { id: 'carro-7', brand: 'Toyota', model: 'Camry 2007', year: '2007', km: '198.000 Km', price: '$12.500', priceNum: 12500, sold: false, img: 'Carro7.png', specs: 'Automático • 198.000 Km', waText: 'Hola Raptors, me interesa el Toyota Camry 2007' },
+      { id: 'carro-8', brand: 'Fiat', model: 'Siena 2012', year: '2012', km: '150.000 Km', price: '$11.800', priceNum: 11800, sold: false, img: 'Carro8.png', specs: 'Sincrónico • 150.000 Km', waText: 'Hola Raptors, me interesa el Fiat Siena 2012' },
+      { id: 'carro-9', brand: 'ZX Autos', model: 'Terralord 2025', year: '2025', km: '47.000 Km', price: '$30.500', priceNum: 30500, sold: false, img: 'Carro9.png', specs: 'Sincrónico 4x4 • 47.000 Km', waText: 'Hola Raptors, me interesa el ZX Autos Terralord 2025' },
+      { id: 'carro-10', brand: 'Jeep', model: 'Grand Cherokee 2007', year: '2007', km: '190.000 Km', price: '$12.500', priceNum: 12500, sold: false, img: 'Carro10.png', specs: 'Automática 4x4 • 190.000 Km', waText: 'Hola Raptors, me interesa el Jeep Grand Cherokee 2007' },
+      { id: 'carro-11', brand: 'Hyundai', model: 'Azera 2007', year: '2007', km: '214.000 Km', price: '$10.800', priceNum: 10800, sold: false, img: 'Carro11.png', specs: 'Automático • 214.000 Km', waText: 'Hola Raptors, me interesa el Hyundai Azera 2007' },
+      { id: 'carro-12', brand: 'Chevrolet', model: 'Silverado 2002', year: '2002', km: '245.000 Km', price: '$8.500', priceNum: 8500, sold: false, img: 'Carro12.png', specs: 'Automática • 245.000 Km', waText: 'Hola Raptors, me interesa el Chevrolet Silverado 2002' },
+      { id: 'carro-13', brand: 'Toyota', model: 'Yaris Cross 2024', year: '2024', km: '9.200 Km', price: '$35.500', priceNum: 35500, sold: false, img: 'Carro13.png', specs: 'Automático 4x2 • 9.200 Km', waText: 'Hola Raptors, me interesa el Toyota Yaris Cross 2024' },
+      { id: 'carro-14', brand: 'Suzuki', model: 'Baleno 2026', year: '2026', km: '9.000 Km', price: '$30.000', priceNum: 30000, sold: false, img: 'Carro14.png', specs: 'Automático • 9.000 Km', waText: 'Hola Raptors, me interesa el Suzuki Baleno 2026' },
+      { id: 'carro-15', brand: 'Chery', model: 'Tiggo 2014', year: '2014', km: '150.000 Km', price: '$11.500', priceNum: 11500, sold: false, img: 'Carro15.png', specs: 'Sincrónico • 150.000 Km', waText: 'Hola Raptors, me interesa el Chery Tiggo 2014' },
+      { id: 'carro-16', brand: 'Dongfeng', model: 'AX-7 2021', year: '2021', km: '50.000 Km', price: '$21.000', priceNum: 21000, sold: false, img: 'Carro16.png', specs: 'Automática • 50.000 Km', waText: 'Hola Raptors, me interesa el Dongfeng AX-7 2021' },
+      { id: 'carro-17', brand: 'Dodge', model: 'Grand Caravan 2003', year: '2003', km: '200.000 Km', price: '$8.500', priceNum: 8500, sold: false, img: 'Carro17.png', specs: 'Automática • 200.000 Km', waText: 'Hola Raptors, me interesa el Dodge Grand Caravan 2003' },
+      { id: 'carro-18', brand: 'Kaiyi', model: 'X3 2025', year: '2025', km: '17.600 Km', price: '$28.000', priceNum: 28000, sold: false, img: 'Carro18.png', specs: 'Automática • 17.600 Km', waText: 'Hola Raptors, me interesa el Kaiyi X3 2025' },
+      { id: 'carro-19', brand: 'Venucia', model: 'V-Online 2025', year: '2025', km: '23.000 Km', price: '$34.500', priceNum: 34500, sold: false, img: 'Carro19.png', specs: 'Automático 4x2 • 23.000 Km', waText: 'Hola Raptors, me interesa el Venucia V-Online 2025' },
+      { id: 'carro-20', brand: 'Chevrolet', model: 'Optra 2010', year: '2010', km: '163.000 Km', price: 'VENDIDO', priceNum: null, sold: true, img: 'Carro20.png', specs: 'Automático • 163.000 Km', waText: 'Hola Raptors, vi el Chevrolet Optra 2010 y quiero consultar por opciones similares' },
+      { id: 'carro-21', brand: 'Dongfeng', model: 'AX-7 2020', year: '2020', km: '150.000 Km', price: 'VENDIDO', priceNum: null, sold: true, img: 'Carro21.png', specs: 'Automática • 150.000 Km', waText: 'Hola Raptors, vi el Dongfeng AX-7 2020 y quiero consultar por opciones similares' },
+      { id: 'carro-22', brand: 'Nissan', model: 'Sylphy 2025', year: '2025', km: '14.000 Km', price: 'VENDIDO', priceNum: null, sold: true, img: 'Carro22.png', specs: 'Automático • 14.000 Km', waText: 'Hola Raptors, vi el Nissan Sylphy 2025 y quiero consultar por opciones similares' }
     ];
 
     const grid = document.getElementById('catalog-grid');
@@ -1562,34 +1549,19 @@
 
       const rows = [
         {
-          label: 'Precio / Estado',
+          label: 'Precio',
           cells: items.map((v) => `<span class="${v.sold ? 'card-price sold-label' : 'compare-price-highlight'}">${v.price}</span>`)
         },
         {
           label: 'Año',
-          cells: items.map((v) => v.year || 'Por confirmar')
+          cells: items.map((v) => `<strong>${v.year}</strong>`)
         },
         {
-          label: 'Kilometraje',
-          cells: items.map((v) => v.km || 'Por confirmar')
+          label: 'Km',
+          cells: items.map((v) => `<strong>${v.km}</strong>`)
         },
         {
-          label: 'Transmisión / 4x4',
-          cells: items.map((v) => v.transmission || 'Por confirmar')
-        },
-        {
-          label: 'Motor',
-          cells: items.map((v) => v.engine || 'Por confirmar')
-        },
-        {
-          label: 'Tapicería y Extras',
-          cells: items.map((v) => {
-            const parts = [v.upholstery, v.extras].filter(Boolean);
-            return parts.length > 0 ? parts.join(' • ') : 'Por confirmar';
-          })
-        },
-        {
-          label: 'Contacto directo',
+          label: 'WhatsApp',
           cells: items.map((v) => {
             const waUrl = `https://wa.me/584120838297?text=${encodeURIComponent(v.waText)}`;
             return `<a class="btn-wa" target="_blank" rel="noopener" href="${waUrl}">Consultar este carro</a>`;
@@ -1600,7 +1572,7 @@
       table.innerHTML = `
         <thead>
           <tr>
-            <th class="row-label">Característica</th>
+            <th class="row-label">Dato</th>
             ${headerCols}
           </tr>
         </thead>
