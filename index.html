@@ -18,6 +18,7 @@
       color: #ffffff;
       font-family: 'Montserrat', sans-serif;
       min-height: 100vh;
+      padding-bottom: 90px;
     }
 
     header {
@@ -106,7 +107,7 @@
     .hero p {
       color: #cbd5e1;
       font-size: 16px;
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
     }
 
@@ -236,6 +237,11 @@
       justify-content: space-between;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 15px rgba(0, 168, 255, 0.12);
       transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .card.selected-compare {
+      border-color: #00d2ff;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 210, 255, 0.4);
     }
 
     .card:hover {
@@ -384,16 +390,22 @@
       gap: 10px;
     }
 
+    .btn-row-secondary {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
     .btn-detail {
       background: rgba(0, 168, 255, 0.12);
       border: 1px solid rgba(0, 210, 255, 0.6);
       color: #7dd3fc;
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      padding: 11px 14px;
+      padding: 11px 12px;
       border-radius: 10px;
       cursor: pointer;
       transition: background 0.2s ease, color 0.2s ease;
@@ -409,6 +421,33 @@
       border-color: #00d2ff;
       color: #ffffff;
       box-shadow: 0 0 14px rgba(0, 210, 255, 0.25);
+    }
+
+    .btn-compare-toggle {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      color: #e2e8f0;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .btn-compare-toggle:hover {
+      border-color: #00d2ff;
+      color: #00d2ff;
+    }
+
+    .btn-compare-toggle.active {
+      background: #00d2ff;
+      border-color: #00d2ff;
+      color: #03101c;
+      font-weight: 800;
+      box-shadow: 0 0 12px rgba(0, 210, 255, 0.55);
     }
 
     @keyframes pulsoVibracion {
@@ -429,11 +468,11 @@
       color: #03150a;
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13px;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       text-decoration: none;
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-radius: 10px;
       box-shadow: 0 0 18px rgba(37, 211, 102, 0.45);
       animation: pulsoVibracion 3.5s infinite ease-in-out;
@@ -587,6 +626,100 @@
       color: #ffffff;
     }
 
+    /* BARRA FLOTANTE DE COMPARACIÓN */
+    .compare-dock {
+      display: none;
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 860px;
+      background: rgba(8, 13, 24, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid #00d2ff;
+      border-radius: 16px;
+      padding: 12px 16px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 210, 255, 0.45);
+      z-index: 150;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .compare-dock.visible {
+      display: flex;
+    }
+
+    .compare-chips {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .compare-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 168, 255, 0.14);
+      border: 1px solid rgba(0, 210, 255, 0.55);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .compare-chip img {
+      width: 34px;
+      height: 24px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .chip-remove {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .chip-remove:hover {
+      color: #f87171;
+    }
+
+    .compare-dock-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-launch-compare {
+      background: linear-gradient(135deg, #00d2ff 0%, #0088ff 100%);
+      border: none;
+      color: #03101c;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(0, 210, 255, 0.5);
+    }
+
+    .btn-launch-compare:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
     /* VENTANA DE FICHA Y GALERÍA INTERACTIVA */
     .modal-backdrop {
       display: none;
@@ -614,6 +747,87 @@
       max-height: 92vh;
       overflow-y: auto;
       box-shadow: 0 0 40px rgba(0, 210, 255, 0.4);
+    }
+
+    .modal-box.compare-modal-box {
+      max-width: 1040px;
+      padding: 24px;
+    }
+
+    .compare-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .compare-header h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      color: #00d2ff;
+    }
+
+    .compare-table-wrap {
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 13px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      border: 1px solid rgba(0, 210, 255, 0.28);
+      padding: 12px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .compare-table th.row-label {
+      text-align: left;
+      background: rgba(0, 168, 255, 0.08);
+      color: #7dd3fc;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      width: 155px;
+    }
+
+    .compare-table thead th {
+      background: rgba(14, 20, 32, 0.95);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      color: #ffffff;
+    }
+
+    .compare-car-thumb {
+      width: 100%;
+      max-width: 190px;
+      height: 115px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto 8px;
+      border: 1px solid rgba(0, 210, 255, 0.45);
+    }
+
+    .compare-price-highlight {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: #00d2ff;
+    }
+
+    .compare-footnote {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 16px;
     }
 
     .modal-stage {
@@ -716,7 +930,6 @@
       border-radius: 20px;
     }
 
-    /* SELECTOR DE SECCIONES Y MINIATURAS */
     .gallery-controls {
       background: #070b12;
       border-top: 1px solid rgba(0, 210, 255, 0.25);
@@ -932,7 +1145,7 @@
   <section class="hero">
     <div class="hero-eyebrow">Inventario Disponible</div>
     <h1>Tu próximo carro en Caracas, revisado y garantizado</h1>
-    <p>Vehículos seleccionados con inspección técnica. Escríbenos directo y agenda tu cita hoy mismo.</p>
+    <p>Vehículos seleccionados con inspección técnica. Filtra, compara hasta 3 opciones o escríbenos directo para agendar tu cita.</p>
   </section>
 
   <!-- FILTRO POR MARCA Y RANGO DE PRECIO -->
@@ -1021,6 +1234,35 @@
     </div>
   </section>
 
+  <!-- BARRA FLOTANTE PARA COMPARAR HASTA 3 CARROS -->
+  <div class="compare-dock" id="compare-dock" aria-live="polite">
+    <div class="compare-chips" id="compare-chips"></div>
+    <div class="compare-dock-actions">
+      <button type="button" class="btn-reset" onclick="limpiarComparacion()">Limpiar</button>
+      <button type="button" class="btn-launch-compare" id="btn-launch-compare" onclick="abrirComparador()" disabled>
+        Comparar (0/3)
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL DE COMPARACIÓN LADO A LADO -->
+  <div class="modal-backdrop" id="compare-modal" onclick="cerrarComparadorAlFondo(event)">
+    <div class="modal-box compare-modal-box">
+      <div class="compare-header">
+        <h2>Comparativa de Vehículos</h2>
+        <button type="button" class="btn-back" onclick="cerrarComparador()">✕ Cerrar</button>
+      </div>
+      <div class="compare-table-wrap">
+        <table class="compare-table" id="compare-table"></table>
+      </div>
+      <p class="compare-footnote">Los campos marcados como "Por confirmar" se completarán a medida que se carguen más fichas técnicas detalladas de cada unidad.</p>
+      <div class="modal-buttons">
+        <button type="button" class="btn-back" onclick="cerrarComparador()">← Volver al catálogo</button>
+        <button type="button" class="btn-reset" onclick="limpiarComparacion(); cerrarComparador();">Limpiar selección</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL DE FICHA TÉCNICA + GALERÍA INTERACTIVA -->
   <div class="modal-backdrop" id="ficha-modal" onclick="cerrarAlFondo(event)">
     <div class="modal-box">
@@ -1096,6 +1338,13 @@
         id: 'meru-2009',
         brand: 'Toyota',
         model: 'Meru 2009',
+        year: '2009',
+        km: '220.000 Km',
+        transmission: 'Sincrónica 4x4',
+        engine: '2.7L 4 Cilindros',
+        ratio: '4-1',
+        upholstery: 'Cuero',
+        extras: 'Vidrios eléctricos • Snorkel',
         price: '$21.000',
         priceNum: 21000,
         sold: false,
@@ -1130,28 +1379,28 @@
           { src: 'Meru15.JPG', label: 'Accesorio (Snorkel)', cat: 'Snorkel' }
         ]
       },
-      { id: 'carro-1', brand: 'Mitsubishi', model: 'Montero 2015', price: '$20.000', priceNum: 20000, sold: false, img: 'Carro1.png', specs: 'Automático 4x4 • 86.000 Km', waText: 'Hola Raptors, me interesa el carro Mitsubishi Montero 2015' },
-      { id: 'carro-2', brand: 'Toyota', model: '4Runner 2023', price: '$86.500', priceNum: 86500, sold: false, img: 'Carro2.png', specs: 'Automático 4x4 • 27.000 Km', waText: 'Hola Raptors, me interesa el carro Toyota 4Runner 2023' },
-      { id: 'carro-3', brand: 'Jeep', model: 'Rubicon 2025', price: '$105.000', priceNum: 105000, sold: false, img: 'Carro3.png', specs: 'Automático 4x4 • 15.000 Km', waText: 'Hola Raptors, me interesa el carro Jeep Rubicon 2025' },
-      { id: 'carro-4', brand: 'Chevrolet', model: 'Luv D-Max 2012', price: '$20.000', priceNum: 20000, sold: false, img: 'Carro4.png', specs: 'Sincrónica 4x4 • 212.000 Km', waText: 'Hola Raptors, me interesa la Chevrolet Luv D-Max 2012' },
-      { id: 'carro-5', brand: 'Dodge', model: 'Ram 2026', price: '$22.000', priceNum: 22000, sold: false, img: 'Carro5.png', specs: 'Sincrónico • 3.500 Km', waText: 'Hola Raptors, me interesa el Dodge Ram 2026' },
-      { id: 'carro-6', brand: 'Chevrolet', model: 'Aveo LT 2013', price: '$13.500', priceNum: 13500, sold: false, img: 'Carro6.png', specs: 'Automático • 150.000 Km', waText: 'Hola Raptors, me interesa el Chevrolet Aveo LT 2013' },
-      { id: 'carro-7', brand: 'Toyota', model: 'Camry 2007', price: '$12.500', priceNum: 12500, sold: false, img: 'Carro7.png', specs: 'Automático • 198.000 Km', waText: 'Hola Raptors, me interesa el Toyota Camry 2007' },
-      { id: 'carro-8', brand: 'Fiat', model: 'Siena 2012', price: '$11.800', priceNum: 11800, sold: false, img: 'Carro8.png', specs: 'Sincrónico • 150.000 Km', waText: 'Hola Raptors, me interesa el Fiat Siena 2012' },
-      { id: 'carro-9', brand: 'ZX Autos', model: 'Terralord 2025', price: '$30.500', priceNum: 30500, sold: false, img: 'Carro9.png', specs: 'Sincrónico 4x4 • 47.000 Km', waText: 'Hola Raptors, me interesa el ZX Autos Terralord 2025' },
-      { id: 'carro-10', brand: 'Jeep', model: 'Grand Cherokee 2007', price: '$12.500', priceNum: 12500, sold: false, img: 'Carro10.png', specs: 'Automática 4x4 • 190.000 Km', waText: 'Hola Raptors, me interesa el Jeep Grand Cherokee 2007' },
-      { id: 'carro-11', brand: 'Hyundai', model: 'Azera 2007', price: '$10.800', priceNum: 10800, sold: false, img: 'Carro11.png', specs: 'Automático • 214.000 Km', waText: 'Hola Raptors, me interesa el Hyundai Azera 2007' },
-      { id: 'carro-12', brand: 'Chevrolet', model: 'Silverado 2002', price: '$8.500', priceNum: 8500, sold: false, img: 'Carro12.png', specs: 'Automática • 245.000 Km', waText: 'Hola Raptors, me interesa el Chevrolet Silverado 2002' },
-      { id: 'carro-13', brand: 'Toyota', model: 'Yaris Cross 2024', price: '$35.500', priceNum: 35500, sold: false, img: 'Carro13.png', specs: 'Automático 4x2 • 9.200 Km', waText: 'Hola Raptors, me interesa el Toyota Yaris Cross 2024' },
-      { id: 'carro-14', brand: 'Suzuki', model: 'Baleno 2026', price: '$30.000', priceNum: 30000, sold: false, img: 'Carro14.png', specs: 'Automático • 9.000 Km', waText: 'Hola Raptors, me interesa el Suzuki Baleno 2026' },
-      { id: 'carro-15', brand: 'Chery', model: 'Tiggo 2014', price: '$11.500', priceNum: 11500, sold: false, img: 'Carro15.png', specs: 'Sincrónico • 150.000 Km', waText: 'Hola Raptors, me interesa el Chery Tiggo 2014' },
-      { id: 'carro-16', brand: 'Dongfeng', model: 'AX-7 2021', price: '$21.000', priceNum: 21000, sold: false, img: 'Carro16.png', specs: 'Automática • 50.000 Km', waText: 'Hola Raptors, me interesa el Dongfeng AX-7 2021' },
-      { id: 'carro-17', brand: 'Dodge', model: 'Grand Caravan 2003', price: '$8.500', priceNum: 8500, sold: false, img: 'Carro17.png', specs: 'Automática • 200.000 Km', waText: 'Hola Raptors, me interesa el Dodge Grand Caravan 2003' },
-      { id: 'carro-18', brand: 'Kaiyi', model: 'X3 2025', price: '$28.000', priceNum: 28000, sold: false, img: 'Carro18.png', specs: 'Automática • 17.600 Km', waText: 'Hola Raptors, me interesa el Kaiyi X3 2025' },
-      { id: 'carro-19', brand: 'Venucia', model: 'V-Online 2025', price: '$34.500', priceNum: 34500, sold: false, img: 'Carro19.png', specs: 'Automático 4x2 • 23.000 Km', waText: 'Hola Raptors, me interesa el Venucia V-Online 2025' },
-      { id: 'carro-20', brand: 'Chevrolet', model: 'Optra 2010', price: 'VENDIDO', priceNum: null, sold: true, img: 'Carro20.png', specs: 'Automático • 163.000 Km', waText: 'Hola Raptors, vi el Chevrolet Optra 2010 y quiero consultar por opciones similares' },
-      { id: 'carro-21', brand: 'Dongfeng', model: 'AX-7 2020', price: 'VENDIDO', priceNum: null, sold: true, img: 'Carro21.png', specs: 'Automática • 150.000 Km', waText: 'Hola Raptors, vi el Dongfeng AX-7 2020 y quiero consultar por opciones similares' },
-      { id: 'carro-22', brand: 'Nissan', model: 'Sylphy 2025', price: 'VENDIDO', priceNum: null, sold: true, img: 'Carro22.png', specs: 'Automático • 14.000 Km', waText: 'Hola Raptors, vi el Nissan Sylphy 2025 y quiero consultar por opciones similares' }
+      { id: 'carro-1', brand: 'Mitsubishi', model: 'Montero 2015', year: '2015', km: '86.000 Km', transmission: 'Automático 4x4', price: '$20.000', priceNum: 20000, sold: false, img: 'Carro1.png', specs: 'Automático 4x4 • 86.000 Km', waText: 'Hola Raptors, me interesa el carro Mitsubishi Montero 2015' },
+      { id: 'carro-2', brand: 'Toyota', model: '4Runner 2023', year: '2023', km: '27.000 Km', transmission: 'Automático 4x4', price: '$86.500', priceNum: 86500, sold: false, img: 'Carro2.png', specs: 'Automático 4x4 • 27.000 Km', waText: 'Hola Raptors, me interesa el carro Toyota 4Runner 2023' },
+      { id: 'carro-3', brand: 'Jeep', model: 'Rubicon 2025', year: '2025', km: '15.000 Km', transmission: 'Automático 4x4', price: '$105.000', priceNum: 105000, sold: false, img: 'Carro3.png', specs: 'Automático 4x4 • 15.000 Km', waText: 'Hola Raptors, me interesa el carro Jeep Rubicon 2025' },
+      { id: 'carro-4', brand: 'Chevrolet', model: 'Luv D-Max 2012', year: '2012', km: '212.000 Km', transmission: 'Sincrónica 4x4', price: '$20.000', priceNum: 20000, sold: false, img: 'Carro4.png', specs: 'Sincrónica 4x4 • 212.000 Km', waText: 'Hola Raptors, me interesa la Chevrolet Luv D-Max 2012' },
+      { id: 'carro-5', brand: 'Dodge', model: 'Ram 2026', year: '2026', km: '3.500 Km', transmission: 'Sincrónico', price: '$22.000', priceNum: 22000, sold: false, img: 'Carro5.png', specs: 'Sincrónico • 3.500 Km', waText: 'Hola Raptors, me interesa el Dodge Ram 2026' },
+      { id: 'carro-6', brand: 'Chevrolet', model: 'Aveo LT 2013', year: '2013', km: '150.000 Km', transmission: 'Automático', price: '$13.500', priceNum: 13500, sold: false, img: 'Carro6.png', specs: 'Automático • 150.000 Km', waText: 'Hola Raptors, me interesa el Chevrolet Aveo LT 2013' },
+      { id: 'carro-7', brand: 'Toyota', model: 'Camry 2007', year: '2007', km: '198.000 Km', transmission: 'Automático', price: '$12.500', priceNum: 12500, sold: false, img: 'Carro7.png', specs: 'Automático • 198.000 Km', waText: 'Hola Raptors, me interesa el Toyota Camry 2007' },
+      { id: 'carro-8', brand: 'Fiat', model: 'Siena 2012', year: '2012', km: '150.000 Km', transmission: 'Sincrónico', price: '$11.800', priceNum: 11800, sold: false, img: 'Carro8.png', specs: 'Sincrónico • 150.000 Km', waText: 'Hola Raptors, me interesa el Fiat Siena 2012' },
+      { id: 'carro-9', brand: 'ZX Autos', model: 'Terralord 2025', year: '2025', km: '47.000 Km', transmission: 'Sincrónico 4x4', price: '$30.500', priceNum: 30500, sold: false, img: 'Carro9.png', specs: 'Sincrónico 4x4 • 47.000 Km', waText: 'Hola Raptors, me interesa el ZX Autos Terralord 2025' },
+      { id: 'carro-10', brand: 'Jeep', model: 'Grand Cherokee 2007', year: '2007', km: '190.000 Km', transmission: 'Automática 4x4', price: '$12.500', priceNum: 12500, sold: false, img: 'Carro10.png', specs: 'Automática 4x4 • 190.000 Km', waText: 'Hola Raptors, me interesa el Jeep Grand Cherokee 2007' },
+      { id: 'carro-11', brand: 'Hyundai', model: 'Azera 2007', year: '2007', km: '214.000 Km', transmission: 'Automático', price: '$10.800', priceNum: 10800, sold: false, img: 'Carro11.png', specs: 'Automático • 214.000 Km', waText: 'Hola Raptors, me interesa el Hyundai Azera 2007' },
+      { id: 'carro-12', brand: 'Chevrolet', model: 'Silverado 2002', year: '2002', km: '245.000 Km', transmission: 'Automática', price: '$8.500', priceNum: 8500, sold: false, img: 'Carro12.png', specs: 'Automática • 245.000 Km', waText: 'Hola Raptors, me interesa el Chevrolet Silverado 2002' },
+      { id: 'carro-13', brand: 'Toyota', model: 'Yaris Cross 2024', year: '2024', km: '9.200 Km', transmission: 'Automático 4x2', price: '$35.500', priceNum: 35500, sold: false, img: 'Carro13.png', specs: 'Automático 4x2 • 9.200 Km', waText: 'Hola Raptors, me interesa el Toyota Yaris Cross 2024' },
+      { id: 'carro-14', brand: 'Suzuki', model: 'Baleno 2026', year: '2026', km: '9.000 Km', transmission: 'Automático', price: '$30.000', priceNum: 30000, sold: false, img: 'Carro14.png', specs: 'Automático • 9.000 Km', waText: 'Hola Raptors, me interesa el Suzuki Baleno 2026' },
+      { id: 'carro-15', brand: 'Chery', model: 'Tiggo 2014', year: '2014', km: '150.000 Km', transmission: 'Sincrónico', price: '$11.500', priceNum: 11500, sold: false, img: 'Carro15.png', specs: 'Sincrónico • 150.000 Km', waText: 'Hola Raptors, me interesa el Chery Tiggo 2014' },
+      { id: 'carro-16', brand: 'Dongfeng', model: 'AX-7 2021', year: '2021', km: '50.000 Km', transmission: 'Automática', price: '$21.000', priceNum: 21000, sold: false, img: 'Carro16.png', specs: 'Automática • 50.000 Km', waText: 'Hola Raptors, me interesa el Dongfeng AX-7 2021' },
+      { id: 'carro-17', brand: 'Dodge', model: 'Grand Caravan 2003', year: '2003', km: '200.000 Km', transmission: 'Automática', price: '$8.500', priceNum: 8500, sold: false, img: 'Carro17.png', specs: 'Automática • 200.000 Km', waText: 'Hola Raptors, me interesa el Dodge Grand Caravan 2003' },
+      { id: 'carro-18', brand: 'Kaiyi', model: 'X3 2025', year: '2025', km: '17.600 Km', transmission: 'Automática', price: '$28.000', priceNum: 28000, sold: false, img: 'Carro18.png', specs: 'Automática • 17.600 Km', waText: 'Hola Raptors, me interesa el Kaiyi X3 2025' },
+      { id: 'carro-19', brand: 'Venucia', model: 'V-Online 2025', year: '2025', km: '23.000 Km', transmission: 'Automático 4x2', price: '$34.500', priceNum: 34500, sold: false, img: 'Carro19.png', specs: 'Automático 4x2 • 23.000 Km', waText: 'Hola Raptors, me interesa el Venucia V-Online 2025' },
+      { id: 'carro-20', brand: 'Chevrolet', model: 'Optra 2010', year: '2010', km: '163.000 Km', transmission: 'Automático', price: 'VENDIDO', priceNum: null, sold: true, img: 'Carro20.png', specs: 'Automático • 163.000 Km', waText: 'Hola Raptors, vi el Chevrolet Optra 2010 y quiero consultar por opciones similares' },
+      { id: 'carro-21', brand: 'Dongfeng', model: 'AX-7 2020', year: '2020', km: '150.000 Km', transmission: 'Automática', price: 'VENDIDO', priceNum: null, sold: true, img: 'Carro21.png', specs: 'Automática • 150.000 Km', waText: 'Hola Raptors, vi el Dongfeng AX-7 2020 y quiero consultar por opciones similares' },
+      { id: 'carro-22', brand: 'Nissan', model: 'Sylphy 2025', year: '2025', km: '14.000 Km', transmission: 'Automático', price: 'VENDIDO', priceNum: null, sold: true, img: 'Carro22.png', specs: 'Automático • 14.000 Km', waText: 'Hola Raptors, vi el Nissan Sylphy 2025 y quiero consultar por opciones similares' }
     ];
 
     const grid = document.getElementById('catalog-grid');
@@ -1161,6 +1410,7 @@
 
     let currentGallery = [];
     let currentPhotoIdx = 0;
+    let selectedCompareIds = [];
 
     function fallbackExtension(imgEl) {
       if (!imgEl.dataset.triedAlt) {
@@ -1208,12 +1458,15 @@
         const priceClass = v.sold ? 'card-price sold-label' : 'card-price';
         const waLabel = v.sold ? 'Consultar similares por WhatsApp' : 'Consultar por WhatsApp';
         const hasGallery = Array.isArray(v.gallery) && v.gallery.length > 1;
-        const detailBtnText = hasGallery ? `Ver galería (${v.gallery.length} fotos)` : 'Ver ficha básica';
+        const detailBtnText = hasGallery ? `Galería (${v.gallery.length})` : 'Ver ficha';
         const detailBtnClass = hasGallery ? 'btn-detail has-gallery' : 'btn-detail';
         const galleryBadgeHtml = hasGallery ? `<span class="gallery-badge">GALERÍA ${v.gallery.length} FOTOS</span>` : '';
+        const isCompared = selectedCompareIds.includes(v.id);
+        const compareBtnText = isCompared ? '✓ Comparando' : '+ Comparar';
+        const compareBtnClass = isCompared ? 'btn-compare-toggle active' : 'btn-compare-toggle';
 
         const article = document.createElement('article');
-        article.className = 'card';
+        article.className = isCompared ? 'card selected-compare' : 'card';
         article.innerHTML = `
           <div class="card-img-wrap" onclick="abrirFichaPorId('${v.id}')">
             <div class="brand-emblem" title="${v.brand}">
@@ -1229,13 +1482,149 @@
             <div class="${priceClass}">${v.price}</div>
             <div class="card-specs">${v.specs}</div>
             <div class="card-actions">
-              <button class="${detailBtnClass}" type="button" onclick="abrirFichaPorId('${v.id}')">${detailBtnText}</button>
+              <div class="btn-row-secondary">
+                <button class="${detailBtnClass}" type="button" onclick="abrirFichaPorId('${v.id}')">${detailBtnText}</button>
+                <button class="${compareBtnClass}" type="button" onclick="toggleComparar('${v.id}')">${compareBtnText}</button>
+              </div>
               <a class="btn-wa" target="_blank" rel="noopener" href="${waUrl}">${waLabel}</a>
             </div>
           </div>
         `;
         grid.appendChild(article);
       });
+    }
+
+    function toggleComparar(vehicleId) {
+      const idx = selectedCompareIds.indexOf(vehicleId);
+      if (idx > -1) {
+        selectedCompareIds.splice(idx, 1);
+      } else {
+        if (selectedCompareIds.length >= 3) {
+          alert('Solo puedes comparar hasta 3 carros a la vez. Quita uno para agregar otro.');
+          return;
+        }
+        selectedCompareIds.push(vehicleId);
+      }
+      actualizarBarraComparacion();
+      aplicarFiltros();
+    }
+
+    function limpiarComparacion() {
+      selectedCompareIds = [];
+      actualizarBarraComparacion();
+      aplicarFiltros();
+    }
+
+    function actualizarBarraComparacion() {
+      const dock = document.getElementById('compare-dock');
+      const chipsEl = document.getElementById('compare-chips');
+      const launchBtn = document.getElementById('btn-launch-compare');
+
+      if (selectedCompareIds.length === 0) {
+        dock.classList.remove('visible');
+        chipsEl.innerHTML = '';
+        launchBtn.disabled = true;
+        launchBtn.textContent = 'Comparar (0/3)';
+        return;
+      }
+
+      dock.classList.add('visible');
+      chipsEl.innerHTML = selectedCompareIds.map((id) => {
+        const v = vehicles.find((item) => item.id === id);
+        if (!v) return '';
+        return `
+          <div class="compare-chip">
+            <img src="${v.img}" alt="${v.brand} ${v.model}" onerror="fallbackExtension(this)" />
+            <span>${v.brand} ${v.model}</span>
+            <button type="button" class="chip-remove" title="Quitar" onclick="toggleComparar('${v.id}')">✕</button>
+          </div>
+        `;
+      }).join('');
+
+      launchBtn.disabled = selectedCompareIds.length < 2;
+      launchBtn.textContent = `Comparar (${selectedCompareIds.length}/3)`;
+    }
+
+    function abrirComparador() {
+      if (selectedCompareIds.length < 2) return;
+      const items = selectedCompareIds
+        .map((id) => vehicles.find((v) => v.id === id))
+        .filter(Boolean);
+
+      const table = document.getElementById('compare-table');
+
+      const headerCols = items.map((v) => `
+        <th>
+          <img class="compare-car-thumb" src="${v.img}" alt="${v.brand} ${v.model}" onerror="fallbackExtension(this)" />
+          <div>${v.brand} ${v.model}</div>
+        </th>
+      `).join('');
+
+      const rows = [
+        {
+          label: 'Precio / Estado',
+          cells: items.map((v) => `<span class="${v.sold ? 'card-price sold-label' : 'compare-price-highlight'}">${v.price}</span>`)
+        },
+        {
+          label: 'Año',
+          cells: items.map((v) => v.year || 'Por confirmar')
+        },
+        {
+          label: 'Kilometraje',
+          cells: items.map((v) => v.km || 'Por confirmar')
+        },
+        {
+          label: 'Transmisión / 4x4',
+          cells: items.map((v) => v.transmission || 'Por confirmar')
+        },
+        {
+          label: 'Motor',
+          cells: items.map((v) => v.engine || 'Por confirmar')
+        },
+        {
+          label: 'Tapicería y Extras',
+          cells: items.map((v) => {
+            const parts = [v.upholstery, v.extras].filter(Boolean);
+            return parts.length > 0 ? parts.join(' • ') : 'Por confirmar';
+          })
+        },
+        {
+          label: 'Contacto directo',
+          cells: items.map((v) => {
+            const waUrl = `https://wa.me/584120838297?text=${encodeURIComponent(v.waText)}`;
+            return `<a class="btn-wa" target="_blank" rel="noopener" href="${waUrl}">Consultar este carro</a>`;
+          })
+        }
+      ];
+
+      table.innerHTML = `
+        <thead>
+          <tr>
+            <th class="row-label">Característica</th>
+            ${headerCols}
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map((r) => `
+            <tr>
+              <th class="row-label">${r.label}</th>
+              ${r.cells.map((c) => `<td>${c}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      document.getElementById('compare-modal').classList.add('open');
+    }
+
+    function cerrarComparador() {
+      document.getElementById('compare-modal').classList.remove('open');
+    }
+
+    function cerrarComparadorAlFondo(event) {
+      if (event.target.id === 'compare-modal') {
+        cerrarComparador();
+      }
     }
 
     function aplicarFiltros() {
@@ -1411,11 +1800,14 @@
     }, { passive: true });
 
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        cerrarFicha();
+        cerrarComparador();
+      }
       const modalOpen = document.getElementById('ficha-modal').classList.contains('open');
       if (!modalOpen) return;
       if (e.key === 'ArrowRight') cambiarFoto(1);
       if (e.key === 'ArrowLeft') cambiarFoto(-1);
-      if (e.key === 'Escape') cerrarFicha();
     });
 
     poblarMarcas();
